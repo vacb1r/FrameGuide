@@ -105,6 +105,7 @@ public final class FrameClient implements ClientModInitializer {
         }
     }
     @Override public void onInitializeClient(){
+        FrameUpdates.init();
         searchKey=KeyMappingHelper.registerKeyMapping(new KeyMapping("key.frameguide.open",GLFW.GLFW_KEY_Y,KeyMapping.Category.INVENTORY));
         PayloadTypeRegistry.clientboundPlay().register(Packet.ID,Packet.CODEC);
         ClientPlayNetworking.registerGlobalReceiver(Packet.ID,(packet,context)->handle(context.client(),packet.data));
@@ -139,8 +140,9 @@ public final class FrameClient implements ClientModInitializer {
         int bin=Math.floorMod(Math.round(degrees/45.0),8);
         String side=d.horizontalDistance()<.75?"":(turkish()?TR:EN)[bin];
         if(levels==0)return side;
-        return side+(side.isEmpty()?"":", ")+Math.abs(levels)
-                +(levels>0?msg(" yukarı"," up"):msg(" aşağı"," down"));
+        // Block height is absolute relative to the player's feet, while
+        // the first-person marker follows the current camera pitch.
+        return side+(side.isEmpty()?"":"  •  ")+"Y "+(levels>0?"+":"")+levels;
     }
     static Vec3 origin(Minecraft m){return m.player.position().add(0,.9,0);}
     private static Map<String,Hit> local(Minecraft m){

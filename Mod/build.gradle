@@ -1,5 +1,5 @@
 plugins { id 'net.fabricmc.fabric-loom' version '1.19.6' }
-version = '2.4.1'
+version = '2.5.0'
 group = 'dev.frameguide'
 repositories { mavenCentral() }
 dependencies {
@@ -32,3 +32,10 @@ tasks.register('checkGrid',JavaExec) {
     mainClass = 'dev.frameguide.client.GridCheck'
 }
 check.dependsOn checkGrid
+
+tasks.register('checkUpdates',JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.output + sourceSets.main.output + configurations.testCompileClasspath
+    mainClass = 'dev.frameguide.client.UpdateCheck'
+}
+check.dependsOn checkUpdates

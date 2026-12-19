@@ -7,6 +7,18 @@ public final class SlopeCheck {
     }
 
     public static void main(String[] args) {
+        var near=GuideArrow.marker(0,.085,.70);
+        if(near.y()<.4 || near.y()>=.5 || near.x()!=0)throw new AssertionError("Near crosshair");
+        double lastY=1;
+        for(int i=-200;i<=200;i++){
+            double y=i*.01;
+            var m=GuideArrow.marker(0,y,.7);
+            if(m.y()>lastY+1e-9 || Math.hypot(m.x(),m.y()-.5)<.07 || m.y()<.2 || m.y()>.8)
+                throw new AssertionError("Marker crossed reticle or reversed at "+y);
+            if(Math.abs(y)>.09 && Math.signum(Math.cos(m.aim().turn()))!=Math.signum(y))
+                throw new AssertionError("Wrong view-relative tilt");
+            lastY=m.y();
+        }
         if(GuideArrow.levels(65.5,66)!=-1 || GuideArrow.levels(-65.5,-65)!=-1)
             throw new AssertionError("Y block rounding");
         // At 4 horizontal blocks the HUD reports 4.3 blocks for a frame two rows up.

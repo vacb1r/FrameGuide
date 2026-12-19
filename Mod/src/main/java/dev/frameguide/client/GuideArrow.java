@@ -35,8 +35,30 @@ final class GuideArrow {
         highlight(g,m,route);
         float bob=(float)Math.sin((m.player.tickCount+pt)*.135);
         float w=g.guiWidth(),h=g.guiHeight();
-        float cx=w*.5f,cy=h*(.20f-.012f*bob),scale=h*.158f;
-        if(!m.options.getCameraType().isFirstPerson()){
+        float cx=w*.5f,cy=h*.35f,scale=h*.158f;
+        if(m.options.getCameraType().isFirstPerson()){
+            // Use the same live camera and projection as the target corners.
+            // Behind the eye plane projection mirrors the target, so fall
+            // back to the world bearing there.
+            Vec3 eyeDelta=route.point().subtract(cam.position());
+            double front=cam.forwardVector().dot(eyeDelta.toVector3f());
+            if(front>0.01){
+                var target=m.gameRenderer.projectPointToScreen(route.point());
+                double zoom=Math.tan(Math.toRadians(cam.getFov()*.5));
+                if(Double.isFinite(target.x+target.y+zoom)){
+                    var marker=marker(target.x*w/h,target.y,zoom);
+                    cy=h*(float)marker.y();
+                    cx+=h*(float)marker.x();
+                    scale=h*(float)marker.size();
+                    aim=marker.aim();
+                    // Keep low targets clear of the action bar at large GUI scales.
+                    if(cy>h*.5f){
+                        float extent=scale*(float)(.10+.67*Math.cos(aim.depth()));
+                        cy=Math.min(cy,Math.max(h*.58f,h-75-extent));
+                    }
+                }
+            }
+        }else{
             Vec3 anchor=player.add(0,m.player.getBbHeight()+.78+bob*.065,0);
             Vec3 screen=m.gameRenderer.projectPointToScreen(anchor);
             double range=anchor.distanceTo(cam.position());
@@ -58,6 +80,22 @@ final class GuideArrow {
     }
 
     record Aim(double turn,double depth){}
+    record Marker(double x,double y,double size,Aim aim){}
+    // Coordinates are in screen heights, positive projected Y is up.
+    static Marker marker(double x,double y,double zoom){
+        double range=Math.hypot(x,y);
+        double size=.123+.035*Math.tanh(range);
+        // Follow the crosshair vertically. Move around its right edge during
+        // the transition below the centre, keeping a level target just above it.
+        double t=Math.clamp((-y-.015)/.14,0,1);
+        double arc=Math.PI*t*t*(3-2*t);
+        double side=x*zoom, rise=y*zoom*.60;
+        double vertical=.073*Math.cos(arc)+.21*Math.tanh(y*Math.abs(y)*1.22);
+        double lateral=(.083+.07*Math.tanh(Math.abs(side)))*Math.sin(arc);
+        double visible=Math.copySign(Math.hypot(rise,.14*Math.exp(-side*side*8)),y+.085);
+        var aim=new Aim(-Math.atan2(side,visible),Math.atan2(-1,Math.hypot(side,visible)));
+        return new Marker(lateral,.5-vertical,size,aim);
+    }
     static int levels(double frameY,int playerBlockY){
         return (int)Math.floor(frameY)-playerBlockY;
     }

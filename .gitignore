@@ -12,8 +12,11 @@
 build/
 /Mod/classes/
 /Mod/checks/
+/Mod/logs/
 *.class
 *.jar
+*.jar.sig
+*.dpapi
 !gradle-wrapper.jar
 *.zip
 .idea/
