@@ -62,14 +62,14 @@ final class GuideArrow {
         return (int)Math.floor(frameY)-playerBlockY;
     }
     static Aim angles(int levels,double horizontal,double bearing){
-        // The label and arrow use exactly the same signed Y difference.
-        // Forward only tips the compass up if both items share a block level.
-        double pitch=Math.atan2(levels,horizontal);
-        double side=Math.sin(bearing)*Math.cos(pitch);
-        double forward=Math.cos(bearing)*Math.cos(pitch);
-        double rise=levels==0?forward*Math.sin(Math.toRadians(7)):Math.sin(pitch);
+        double side=Math.sin(bearing)*horizontal;
+        double forward=Math.cos(bearing)*horizontal;
+        // A small viewing angle keeps the fins legible when looking down
+        // the shaft. Blend it into the slope instead of clipping the depth.
+        double view=forward*Math.tan(Math.toRadians(6));
+        double rise=levels==0?view:Math.copySign(Math.hypot(levels*.5,view),levels);
         double depth=Math.atan2(-forward,Math.hypot(side,rise));
-        return new Aim(-Math.atan2(side,rise),Math.clamp(depth,-1.02,1.02));
+        return new Aim(-Math.atan2(side,rise),depth);
     }
 
     private static boolean inFront(Minecraft m,Vec3 point){

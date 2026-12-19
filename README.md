@@ -8,7 +8,7 @@ Minecraft Java 26.2'de bir eşya arayıp onu gösteren en yakın çerçeveye gid
 
 ## Kurulum
 
-1. Fabric 26.2 profilinin `mods` klasörüne oyun sürümüne uygun Fabric API'yi ve `FrameGuide-Fabric-2.4.0.jar` dosyasını ekle. Eski FrameGuide modunu kaldır.
+1. Fabric 26.2 profilinin `mods` klasörüne oyun sürümüne uygun Fabric API'yi ve `FrameGuide-Fabric-2.4.1.jar` dosyasını ekle. Eski FrameGuide modunu kaldır.
 2. Uzaktaki depoları da aramak için Paper sunucusunun `plugins` klasörüne `FrameGuide-Paper-2.0.0.jar` dosyasını ekleyip sunucuyu yeniden başlat. Paper 2.0.0 zaten kuruluysa değiştirmene gerek yok.
 
 | Kontrol | İşlev |
