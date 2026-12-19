@@ -1,0 +1,15 @@
+name: FrameGuide
+main: dev.frameguide.FrameGuide
+version: '2.0.0'
+api-version: '26.2'
+description: Find items displayed in nearby item frames.
+commands:
+  frameguide:
+    aliases: [cerceve, framefind, esyabul, fguide]
+    description: Eşya çerçevesi ara / Find an item frame
+    usage: /<command> [eşya | item | iptal | stop]
+permissions:
+  frameguide.use:
+    description: Find framed items in your world
+    default: true
+

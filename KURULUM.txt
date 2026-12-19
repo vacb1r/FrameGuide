@@ -1,0 +1,29 @@
+FrameGuide 2.4.0  |  Minecraft Java 26.2
+
+Güncelleme için eski FrameGuide-Fabric dosyasını kaldır ve 2.4.0 sürümünü kullan. Paper eklentisi 2.0.0 olarak kalır.
+
+Hızlı kurulum
+
+1. Oyunu kapat. Fabric 26.2 profilinin mods klasörüne FrameGuide-Fabric-2.4.0.jar dosyasını koy. Aynı profilde 26.2 uyumlu Fabric API de bulunmalı. Testte Fabric Loader 0.20.1 ve Fabric API 0.161.0+26.2 kullanıldı. Fabric API arşive dahil değildir.
+2. Oyuna gir, Y tuşuna bas ve fareye dokunmadan yazmaya başla. Shift+Y, menü açıkken de kapalıyken de yönlendirmeyi durdurur ve arama penceresini kapatır. Tuşu Kontroller menüsündeki Envanter kategorisinden değiştirebilirsin. Kısayol da Shift ile yeni tuşun birleşimi olur. Paper eklentisi olmadan yalnızca istemciye gönderilmiş yakındaki çerçeveleri görebilirsin.
+3. Uzak depolar için sunucu kapalıyken FrameGuide-Paper-2.0.0.jar dosyasını Paper sunucusunun plugins klasörüne koy ve sunucuyu başlat. Fabric modunu kullanan oyuncular Y veya /cerceve ile aramayı açabilir. Diğer oyuncuların sunucuya girmek için mod kurmasına gerek yoktur.
+
+Kullanım
+
+• Kutuyu boş bırakınca çerçevelerde bulunan eşyalar listelenir. Yazdıkça sonuçlar güncellenir. Türkçe veya İngilizce isim, ismin bir parçası ya da soul_sand gibi bir eşya kimliği kullanabilirsin. Türkçe karakterler zorunlu değildir.
+• Arayüz oyun dili Türkçeyse Türkçe, diğer dillerde İngilizce açılır. Gri sonuçlar bilinen bir çerçevede bulunmayan eşyalardır. ×2 iki ayrı çerçeveyi gösterir. Fare tekeriyle kaydırabilir veya sağdaki kaydırma çubuğunu sürükleyebilirsin.
+• Yazdıkça en iyi eşleşme turkuaz çerçeveyle seçilir. Tam eşleşmeler ilk sırada görünür. Kısmi eşleşmelerde çerçevesi olan eşyalara öncelik verilir. Dört yön tuşuyla seçimi değiştir. Liste seçimi takip eder. Mesafesi görünen bir eşyaya gitmek için Enter’a bas veya kartına tıkla. Ok yalnız sana görünür. F5 ile üçüncü şahsa geçtiğinde başının üzerinde süzülür. Birinci şahısta görüş alanının üstünde kalır. Alt satırda ayaklarının bulunduğu blok ve hedef çerçevenin bulunduğu blok arasındaki Y farkı gösterilir. Turkuaz mesafe ise oyuncunun gövdesi ile çerçevenin merkezi arasındaki düz mesafedir. Ok ve alt satır aynı Y farkını kullanır. Tek blokluk farklar da yönü değiştirir. Ok ile hedefin köşeleri, dünya çizildikten sonra oyun arayüzünde gösterilir. F1 ile arayüzü gizlersen ok da gizlenir. Seçilen çerçevenin köşeleri altın renkle işaretlenir.
+• Ok en yakın çerçevenin yönünü gösterir. Mesafe düz çizgiyle hesaplanır, duvarları aşmak için rota çizilmez. Y ile menüyü açıp yönlendirmeyi durdurabilir veya Paper eklentisi varsa /cerceve iptal yazabilirsin.
+• Hedefe 2,5 blok yaklaştığında yönlendirme biter. Varış bildirimi kısa süre sonra kaybolur.
+
+Sunucu yöneticisine
+
+• Aynı dünyadaki normal ve parlayan eşya çerçeveleri aranır. Sandıkların içeriği okunmaz. Eşleşme eşya türüne göredir, özel adlar ve büyüler ayrı aranmaz.
+• Sunucu desteği, eklenti çalışırken yüklenen bölgelerdeki çerçeveleri hatırlar. Kurulumdan sonra eski depoların bulunduğu bölgelerin en az bir defa yüklenmesi gerekir. Önceden hiç yüklenmemiş bölgeleri taramak için sunucuya ek yük bindirmez.
+• plugins/FrameGuide/config.yml içinde arrival-distance değeri varış mesafesini, remember-unloaded ise boşaltılmış bölgelerin hatırlanmasını kontrol eder. Ayarları değiştirdikten sonra sunucuyu yeniden başlat.
+• frameguide.use varsayılan olarak herkese açıktır. Paylaşımlı sunucularda başka oyuncuların depoları da bulunabilir. Gerekirse sunucu arama iznini izin yöneticisiyle sınırlandır. Bölge koruma eklentilerine özel filtre uygulanmaz.
+• Test ortamı Paper 26.2 build 135, Java 25, Minecraft 26.2 ve yukarıdaki Fabric sürümleridir.
+
+English
+
+Put FrameGuide-Fabric-2.4.0.jar and Fabric API for 26.2 in your Fabric profile's mods folder. Press Y to search nearby frames. For previously loaded areas, also place FrameGuide-Paper-2.0.0.jar in the server's plugins folder and restart Paper. Use /framefind or Y to open the search. Enter a Turkish or English name. The best match is highlighted automatically. Exact matches come first. Among partial matches, framed items take priority. Use the arrow keys to move the selection. The list scrolls to keep it visible. You can also scroll with the mouse wheel or drag the scrollbar. Press Enter or click a result with a distance to start navigation. The arrow disappears within 2.5 blocks. Type immediately after pressing Y. Press Shift+Y to close the search and stop navigation. The menu and /framefind stop also work. Only frames in the same world are searched. Server permission frameguide.use defaults to everyone, including searches for frames in other players' storage areas.

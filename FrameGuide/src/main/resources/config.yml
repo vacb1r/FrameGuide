@@ -1,0 +1,5 @@
+# Hedefe bu kadar blok yaklaşınca ok kapanır. / Arrival distance in blocks.
+arrival-distance: 2.5
+# Daha önce görülen çerçeveleri bölge boşaltıldığında hatırla.
+# Remember frames in previously loaded chunks.
+remember-unloaded: true

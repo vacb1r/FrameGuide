@@ -1,0 +1,20 @@
+# Local Minecraft instances, test worlds and launch arguments
+/client/
+/server/
+/*.txt
+!/KURULUM.txt
+/*.json
+/*.old
+/*.py
+
+# Gradle, compiled files and release packages
+.gradle/
+build/
+/Mod/classes/
+/Mod/checks/
+*.class
+*.jar
+!gradle-wrapper.jar
+*.zip
+.idea/
+*.iml
